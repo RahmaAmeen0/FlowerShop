@@ -1,0 +1,55 @@
+@model Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="heading">
+    <h3>product details</h3>
+    <p>
+        <a asp-controller="Home" asp-action="Index">home</a> /
+        <a asp-controller="Shop" asp-action="Index">shop</a> /
+        @Model.Name
+    </p>
+</section>
+
+<section class="quick-view">
+
+    <div class="box">
+
+        <img src="~/uploads/@Model.ImagePath" alt="@Model.Name">
+
+        <div class="content">
+
+            <h3>@Model.Name</h3>
+
+            <div class="price">$@Model.Price/-</div>
+
+            <p class="details">@Model.Description</p>
+
+            <form asp-controller="Shop" asp-action="AddToCart" method="post">
+
+                <input type="hidden" name="productId" value="@Model.Id">
+
+                <input type="number" name="productQuantity" value="1" min="1" class="qty">
+
+                <input type="submit" value="add to cart" class="btn">
+
+            </form>
+
+            <form asp-controller="Shop" asp-action="AddToWishlist" method="post">
+
+                <input type="hidden" name="productId" value="@Model.Id">
+                <input type="hidden" name="returnUrl" value="/Shop/View/@Model.Id">
+
+                <button type="submit" class="option-btn" style="margin-top:1rem; width:100%;">
+                    add to wishlist
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

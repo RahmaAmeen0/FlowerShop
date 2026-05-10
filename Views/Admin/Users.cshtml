@@ -1,0 +1,43 @@
+@using Microsoft.AspNetCore.Identity
+@model List<ApplicationUser>
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Users";
+}
+
+<section class="users">
+    <h1 class="title">users account</h1>
+
+    <div class="box-container">
+        @foreach (var u in Model)
+        {
+            var roles = await UserManager.GetRolesAsync(u);
+            var userRole = roles.FirstOrDefault() ?? "User";
+
+            <div class="box">
+                <p>user id : <span>@u.Id</span></p>
+                <p>username : <span>@u.UserName</span></p> 
+                <p>email : <span>@u.Email</span></p>
+                <p>
+                    user type :
+                    <span style="color:@(userRole.ToLower() == "admin" ? "var(--orange)" : "var(--black)")">
+                        @userRole
+                    </span>
+                </p>
+                
+                @if (u.Id.ToString() != UserManager.GetUserId(User))
+                {
+                    <a href="@Url.Action("DeleteUser", "Admin", new { id = u.Id })"
+                       onclick="return confirm('delete this user?');"
+                       class="delete-btn">delete</a>
+                }
+                else
+                {
+                    <span class="badge" style="background: #eee; padding: 5px; color: #777;">You (Current Admin)</span>
+                }
+            </div>
+        }
+    </div>
+</section>

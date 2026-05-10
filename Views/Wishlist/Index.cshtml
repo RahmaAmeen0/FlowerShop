@@ -1,0 +1,76 @@
+@model List<FlowerShop.Models.Wishlist>
+
+@{
+    ViewData["Title"] = "Wishlist";
+}
+
+<section class="heading">
+    <h3>your wishlist</h3>
+    <p>
+        <a asp-controller="Home" asp-action="Index">home</a> / wishlist
+    </p>
+</section>
+
+<section class="wishlist">
+
+    <h1 class="title">products added</h1>
+
+    <div class="box-container">
+
+        @if (Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="box">
+
+                    <!-- الأيقونات -->
+                    <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="fas fa-times"
+                           onclick="return confirm('delete this from wishlist?');">
+                    </a>
+
+                    <a asp-controller="Shop"
+                           asp-action="View"
+                           asp-route-id="@item.ProductId"
+                           class="fas fa-eye">
+                    </a>
+
+                    <!-- الصورة -->
+                    <img src="~/uploads/@item.Product.ImagePath" alt="@item.Product.Name">
+
+                    <!-- الاسم -->
+                    <div class="name">@item.Product.Name</div>
+
+                    <!-- السعر -->
+                    <div class="price">$@item.Product.Price/-</div>
+
+                    <!-- Form الإضافة للسلة -->
+                    <form asp-action="AddToCart" method="post">
+                        <input type="hidden" name="productId" value="@item.ProductId">
+                        <input type="number" name="productQuantity" value="1" min="1" class="qty">
+                        <input type="submit" value="Add To Cart" class="btn">
+                    </form>
+
+                </div>
+            }
+        }
+        else
+        {
+            <p class="empty">your wishlist is empty</p>
+        }
+
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="more-btn">
+            <a asp-action="DeleteAll"
+                   class="delete-btn delete-all"
+                   onclick="return confirm('delete all from wishlist?');">
+                delete all
+            </a>
+        </div>
+    }
+
+</section>

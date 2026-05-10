@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/admin_style.css">
+</head>
+<body>
+
+@if (TempData["Success"] != null)
+{
+    <div class="message">
+        <span>@TempData["Success"]</span>
+        <i class="fas fa-times" onclick="this.parentElement.remove();"></i>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="message" style="background:tomato;">
+        <span>@TempData["Error"]</span>
+        <i class="fas fa-times" onclick="this.parentElement.remove();"></i>
+    </div>
+}
+
+<header class="header">
+    <a href="@Url.Action("Index","Admin")" class="logo">
+        <i class="fas fa-leaf"></i> admin panel
+    </a>
+    <nav class="navbar">
+        <a href="@Url.Action("Index","Admin")">dashboard</a>
+        <a href="@Url.Action("Products","Admin")">products</a>
+        <a href="@Url.Action("Orders","Admin")">orders</a>
+        <a href="@Url.Action("Users","Admin")">users</a>
+        <a href="@Url.Action("Messages","Admin")">messages</a>
+    </nav>
+    <div class="icons">
+        <a href="@Url.Action("Logout","Account")"><i class="fas fa-sign-out-alt"></i> logout</a>
+    </div>
+    <div id="menu-btn" class="fas fa-bars"></div>
+</header>
+
+@RenderBody()
+
+<script src="~/js/admin_script.js"></script>
+</body>
+</html>

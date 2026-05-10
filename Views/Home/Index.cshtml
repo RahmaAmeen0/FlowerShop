@@ -1,0 +1,41 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section class="home">
+    <div class="content">
+        <h3>fresh flowers to your doorstep.</h3>
+        <a asp-controller="Home" asp-action="About" class="white-btn">discover more</a>
+    </div>
+</section>
+
+<section class="products">
+    <h1 class="title">latest products</h1>
+    <div class="box-container">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var p in Model)
+            {
+                <form asp-controller="Shop" asp-action="AddToCart" method="post" class="box">
+                    <img class="image" src="~/uploads/@p.ImagePath" alt="">
+                    <div class="name">@p.Name</div>
+                    <div class="price">$@p.Price/-</div>
+                    <input type="number" min="1" name="productQuantity" value="1" class="qty">
+                    <input type="hidden" name="productId" value="@p.Id">
+                    <input type="submit" value="add to cart" name="add_to_cart" class="btn">
+                </form>
+            }
+        }
+        else
+        {
+            <p class="empty">no products added yet!</p>
+        }
+
+  
+    </div>
+    <div class="box-container">
+    </div> <div class="more-btn">
+    <a asp-controller="Shop" asp-action="Index" class="btn">View All Products</a>
+</div>
+</section>

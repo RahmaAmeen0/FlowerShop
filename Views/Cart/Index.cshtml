@@ -1,0 +1,60 @@
+@model IEnumerable<FlowerShop.Models.Cart>
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<div class="heading">
+    <h3>shopping cart</h3>
+    <p><a asp-controller="Home" asp-action="Index">home</a> / cart</p>
+</div>
+
+<section class="shopping-cart">
+    <h1 class="title">products added</h1>
+
+    <div class="box-container">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="box">
+                    <a asp-action="Delete" asp-route-id="@item.Id"
+                       class="fas fa-times"
+                       onclick="return confirm('delete this from cart?');"></a>
+
+                    <img src="~/uploads/@item.Product.ImagePath" alt="@item.Product.Name">
+                    <div class="name">@item.Product.Name</div>
+                    <div class="price">$@item.Product.Price/-</div>
+
+                    <form asp-action="UpdateQuantity" method="post">
+                        <input type="hidden" name="cartId" value="@item.Id">
+                        <input type="number" name="cartQuantity" min="1" value="@item.Quantity" class="qty">
+                        <input type="submit" value="Update" class="option-btn">
+                    </form>
+
+                    <div class="sub-total">sub-total : <span>$@(item.Product.Price * item.Quantity)/-</span></div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="empty">your cart is empty</p>
+        }
+    </div>
+
+    <div style="margin-top: 2rem; text-align:center;">
+        <a asp-action="DeleteAll" class="delete-btn"
+           onclick="return confirm('delete all from cart?');">delete all</a>
+    </div>
+
+    <div class="cart-total">
+        <p>grand total : <span>$@(ViewBag.GrandTotal ?? 0)/-</span></p>
+        <div class="flex">
+            <a asp-controller="Shop" asp-action="Index" class="option-btn">continue shopping</a>
+            
+            @if (ViewBag.GrandTotal != null && (decimal)ViewBag.GrandTotal > 0)
+            {
+                <a asp-controller="Checkout" asp-action="Index" class="btn">proceed to checkout</a>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,44 @@
+﻿@using FlowerShop.View_Models
+@model RegisterViewModel
+@{
+    Layout = null; ViewData["Title"] = "Register";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Flower Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/style.css">
+</head>
+<body>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Error as string))
+    {
+        <div class="message" style="background:tomato;">
+            <span>@ViewBag.Error</span>
+            <i class="fas fa-times" onclick="this.parentElement.remove();"></i>
+        </div>
+    }
+
+    <section class="form-container">
+        <form asp-action="Register" method="post">
+            <h3>register now</h3>
+            <input asp-for="Name" class="box" placeholder="enter your username">
+            <span asp-validation-for="Name" class="text-danger"></span>
+            <input asp-for="Email" class="box" placeholder="enter your email">
+            <span asp-validation-for="Email" class="text-danger"></span>
+            <input asp-for="Password" class="box" placeholder="enter your password">
+            <span asp-validation-for="Password" class="text-danger"></span>
+            <input asp-for="ConfirmPassword" class="box" placeholder="confirm your password">
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            <input type="submit" class="btn" value="register now">
+            <p>already have an account? <a href="@Url.Action("Login")">login now</a></p>
+        </form>
+    </section>
+
+    <script src="~/js/script.js"></script>
+</body>
+</html>

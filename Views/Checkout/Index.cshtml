@@ -1,0 +1,45 @@
+@model IEnumerable<FlowerShop.Models.Cart>
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="heading">
+    <h3>checkout</h3>
+    <p><a asp-controller="Home" asp-action="Index">home</a> / <a asp-controller="Cart" asp-action="Index">cart</a> / checkout</p>
+</div>
+
+<section class="form-container">
+    <form asp-action="PlaceOrder" method="post">
+        @Html.AntiForgeryToken()
+
+        <h3>place your order</h3>
+
+        <div class="box-container" style="margin-bottom: 3rem;">
+            @foreach (var item in Model)
+            {
+                <div style="padding:1rem; background:#f9f9f9; margin:1rem 0; border-radius:1rem;">
+                    <strong>@item.Product.Name</strong> × @item.Quantity =
+                    $@(item.Product.Price * item.Quantity)
+                </div>
+            }
+        </div>
+
+        <input type="text" name="Name" class="box" placeholder="your name" required />
+        <input type="text" name="Number" class="box" placeholder="your number" required />
+        <input type="email" name="Email" class="box" placeholder="your email" required />
+
+        <input type="text" name="Flat" class="box" placeholder="flat no." required />
+        <input type="text" name="Street" class="box" placeholder="street name" required />
+        <input type="text" name="City" class="box" placeholder="city" required />
+        <input type="text" name="Country" class="box" placeholder="country" required />
+        <input type="text" name="PinCode" class="box" placeholder="pin code" required />
+
+        <select name="Method" class="box" required>
+            <option value="">select payment method</option>
+            <option value="cash on delivery">Cash on Delivery</option>
+            <option value="credit card">Credit Card</option>
+        </select>
+
+        <input type="submit" value="place order" class="btn" style="width:100%; margin-top:2rem;" />
+    </form>
+</section>

@@ -1,0 +1,48 @@
+@model List<Product>
+
+@{
+    ViewData["Title"] = "Shop";
+}
+
+<section class="heading">
+    <h3>our shop</h3>
+    <p><a asp-controller="Home" asp-action="Index">home</a> / shop</p>
+</section>
+
+<section class="products">
+
+    <h1 class="title">All products</h1>
+
+    <div class="box-container">
+
+        @foreach (var p in Model)
+        {
+            <div class="box">
+
+                <a href="@Url.Action("View", "Shop", new { id = p.Id })"
+                   class="fas fa-eye"></a>
+
+                <img src="~/uploads/@p.ImagePath" class="image" alt="@p.Name">
+
+                <div class="name">@p.Name</div>
+
+                <div class="price">$@p.Price/-</div>
+
+                <form asp-action="AddToCart" method="post">
+                    <input type="hidden" name="productId" value="@p.Id">
+                    <input type="number" name="productQuantity" value="1" min="1" class="qty">
+                    <input type="submit" value="add to cart" class="btn">
+                </form>
+
+                <form asp-action="AddToWishlist" method="post">
+                    <input type="hidden" name="productId" value="@p.Id">
+                    <input type="hidden" name="returnUrl" value="/Shop">
+                    <input type="submit" value="add to wishlist" class="option-btn">
+                </form>
+
+            </div>
+        }
+
+    </div>
+
+</section>

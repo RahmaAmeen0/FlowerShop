@@ -1,0 +1,44 @@
+@model List<Order>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Orders";
+}
+
+<section class="placed-orders">
+    <h1 class="title">placed orders</h1>
+    <div class="box-container">
+        @if (Model.Any())
+        {
+            @foreach (var o in Model)
+            {
+                <div class="box">
+                    <p>user id : <span>@o.UserId</span></p>
+                    <p>placed on : <span>@o.PlacedOn</span></p>
+                    <p>name : <span>@o.Name</span></p>
+                    <p>number : <span>@o.Number</span></p>
+                    <p>email : <span>@o.Email</span></p>
+                    <p>address : <span>@o.Address</span></p>
+                    <p>total products : <span>@o.TotalProducts</span></p>
+                    <p>total price : <span>$@o.TotalPrice/-</span></p>
+                    <p>payment method : <span>@o.Method</span></p>
+                    <form asp-action="UpdateOrder" method="post">
+                        <input type="hidden" name="orderId" value="@o.Id">
+                        <select name="updatePayment">
+                            <option disabled selected>@o.PaymentStatus</option>
+                            <option value="pending">pending</option>
+                            <option value="completed">completed</option>
+                        </select>
+                        <input type="submit" name="update_order" value="update" class="option-btn">
+                        <a href="@Url.Action("DeleteOrder", new { id = o.Id })"
+                           class="delete-btn"
+                           onclick="return confirm('delete this order?');">delete</a>
+                    </form>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="empty">no orders placed yet!</p>
+        }
+    </div>
+</section>

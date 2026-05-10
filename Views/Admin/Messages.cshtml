@@ -1,0 +1,61 @@
+@model List<Message>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Messages";
+}
+
+<section class="messages">
+
+    <h1 class="title">messages</h1>
+
+    <div class="box-container">
+
+        @if (Model.Any())
+        {
+            @foreach (var m in Model)
+            {
+                <div class="box">
+
+                    <div class="message-info">
+                        <h3>@m.Name</h3>
+
+                        <p>
+                            <strong>User ID:</strong>
+                            <span>@m.UserId</span>
+                        </p>
+
+                        <p>
+                            <strong>Phone:</strong>
+                            <span>@m.Number</span>
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            <span>@m.Email</span>
+                        </p>
+
+                        <p class="message-text">
+                            <strong>Message:</strong>
+                            <span>@m.MessageText</span>
+                        </p>
+                    </div>
+
+                    <a asp-action="DeleteMessage"
+                           asp-route-id="@m.Id"
+                           class="delete-btn"
+                           onclick="return confirm('Delete this message?');">
+                        delete
+                    </a>
+
+                </div>
+            }
+        }
+        else
+        {
+            <p class="empty">you have no messages!</p>
+        }
+
+    </div>
+
+</section>

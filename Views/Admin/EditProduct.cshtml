@@ -1,0 +1,19 @@
+@model Product
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Product";
+}
+
+<section class="add-products">
+    <form asp-action="UpdateProduct" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="@Model.Id">
+        <h3>update product</h3>
+        <input type="text" class="box" required placeholder="product name" name="name" value="@Model.Name">
+        <input type="number" min="0" step="0.01" class="box" required placeholder="product price" name="price" value="@Model.Price">
+        <textarea name="details" class="box" required placeholder="product details" cols="30" rows="10">@Model.Description</textarea>
+        <p>current image: <strong>@Model.ImagePath</strong></p>
+        <input type="file" accept="image/jpg,image/jpeg,image/png" class="box" name="image">
+        <input type="submit" value="update product" class="btn">
+        <a href="@Url.Action("Products")" class="option-btn">cancel</a>
+    </form>
+</section>

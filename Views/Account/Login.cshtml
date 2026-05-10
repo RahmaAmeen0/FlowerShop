@@ -1,0 +1,45 @@
+﻿@using FlowerShop.View_Models
+@model LoginViewModel
+@{
+    Layout = null; ViewData["Title"] = "Login";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Flower Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/style.css">
+</head>
+<body>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Error as string))
+    {
+        <div class="message" style="background:tomato;">
+            <span>@ViewBag.Error</span>
+            <i class="fas fa-times" onclick="this.parentElement.remove();"></i>
+        </div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="message">
+            <span>@TempData["Success"]</span>
+            <i class="fas fa-times" onclick="this.parentElement.remove();"></i>
+        </div>
+    }
+
+    <section class="form-container">
+        <form asp-action="Login" method="post">
+            <h3>login now</h3>
+            <input type="email" name="email" placeholder="enter your email" class="box" required>
+            <input type="password" name="password" placeholder="enter your password" class="box" required>
+            <input type="submit" value="Login Now" class="btn">
+            <p>don't have an account? <a asp-action="Register">register now</a></p>
+        </form>
+    </section>
+
+    <script src="~/js/script.js"></script>
+</body>
+</html>

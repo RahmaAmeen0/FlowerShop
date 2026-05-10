@@ -1,0 +1,40 @@
+@model List<Order>
+@{ ViewData["Title"] = "Orders"; }
+
+<section class="heading">
+    <h3>your orders</h3>
+    <p><a href="@Url.Action("Index","Home")">home</a> / orders</p>
+</section>
+
+<section class="placed-orders">
+    <h1 class="title">placed orders</h1>
+    <div class="box-container">
+        @if (Model.Any())
+        {
+            @foreach (var o in Model)
+            {
+                <div class="box">
+                    <p>placed on : <span>@o.PlacedOn</span></p>
+                    <p>name : <span>@o.Name</span></p>
+                    <p>number : <span>@o.Number</span></p>
+                    <p>email : <span>@o.Email</span></p>
+                    <p>address : <span>@o.Address</span></p>
+                    <p>payment method : <span>@o.Method</span></p>
+                    <p>your orders : <span>@o.TotalProducts</span></p>
+                    <p>total price : <span>$@o.TotalPrice/-</span></p>
+                    <p>payment status :
+                        <span style="color:@(o.PaymentStatus == "pending" ? "tomato" : "green")">
+                            @o.PaymentStatus
+                        </span>
+                    </p>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="empty">no orders placed yet!</p>
+            <p><strong>User ID:</strong> @ViewBag.UserId</p>
+            <p><strong>Orders Count:</strong> @ViewBag.OrdersCount</p>
+        }
+    </div>
+</section>

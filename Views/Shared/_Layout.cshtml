@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Flower Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/style.css">
+
+</head>
+<body>
+
+    <header class="header">
+        <div class="flex">
+            <a asp-controller="Home" asp-action="Index" class="logo">Flower<span>Shop</span></a>
+            <nav class="navbar">
+                <a asp-controller="Home" asp-action="Index">home</a>
+                <a asp-controller="Home" asp-action="About">about</a>
+                <a asp-controller="Shop" asp-action="Index">shop</a>
+                <a asp-controller="Home" asp-action="Contact">contact</a>
+                <a asp-controller="Orders" asp-action="Index">orders</a>
+            </nav>
+            <div class="icons">
+                <div id="menu-btn" class="fas fa-bars"></div>
+                <a asp-controller="Shop" asp-action="Search" class="fas fa-search"></a>
+    
+                <a asp-controller="Wishlist" asp-action="Index" style="position: relative;">
+                    <i class="fas fa-heart"></i>
+                    @if (ViewBag.WishlistCount > 0)
+                    {
+                        <span class="badge">@ViewBag.WishlistCount</span>
+                    }
+                </a>
+
+                <a asp-controller="Cart" asp-action="Index" style="position: relative;">
+                    <i class="fas fa-shopping-cart"></i>
+                    @if (ViewBag.CartCount > 0)
+                    {
+                        <span class="badge">@ViewBag.CartCount</span>
+                    }
+                </a>
+
+                <a asp-controller="Account" asp-action="Logout" class="fas fa-sign-out-alt" onclick="return confirm('logout from this website?');"></a>
+            </div>
+    </header>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="message">
+            <span>@TempData["Success"]</span>
+            <i class="fas fa-times" onclick="this.parentElement.remove();"></i>
+        </div>
+    }
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <p class="credit"> &copy; @DateTime.Now.Year by <span>Flower Shop Team</span> </p>
+    </footer>
+
+    <script src="~/js/script.js"></script>
+
+    <style>
+            #menu-btn {
+                display: none;
+            }
+    </style>
+</body>
+</html>
